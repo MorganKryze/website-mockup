@@ -1,0 +1,49 @@
+@import "./tokens.css";
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Base typography from tokens */
+body {
+  font-family: var(--folio-font-sans);
+  font-weight: var(--folio-weight-regular);
+  font-size: var(--folio-body-size);
+  line-height: var(--folio-body-line);
+  color: var(--folio-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Editorial primitives */
+.folio-measure {
+  max-width: var(--folio-measure);
+}
+
+.folio-mono {
+  font-family: var(--folio-font-mono);
+  font-size: var(--folio-mono-size);
+  font-weight: var(--folio-weight-mono);
+  letter-spacing: var(--folio-mono-tracking);
+  text-transform: uppercase;
+}

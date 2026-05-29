@@ -1,0 +1,53 @@
+/* Folio design tokens — the single source of truth for all visual values.
+   Values mirror DESIGN.md frontmatter. Never hardcode a hex/size/radius
+   elsewhere; reference a --folio-* property. */
+:root {
+  /* Colors */
+  --folio-text: #1f2a37;
+  --folio-accent: #5a5f6b;
+  --folio-room-home: #dde7f2;
+  --folio-room-work: #f8f2e7;
+  --folio-room-studio: #d8e4d5;
+  --folio-room-journal: #f5d9c4;
+  --folio-room-begin: #e2d9ef;
+
+  /* Font families (faces loaded in Story 1.3) */
+  --folio-font-sans: "General Sans", system-ui, -apple-system, sans-serif;
+  --folio-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Type scale — data-page values are the default; Home uses --folio-display-* */
+  --folio-display-size: 80px;
+  --folio-display-line: 1.05;
+  --folio-display-tracking: 0.01em;
+  --folio-headline-size: 44px;
+  --folio-headline-line: 1.12;
+  --folio-deck-size: 19px;
+  --folio-deck-line: 1.4;
+  --folio-body-size: 17px;
+  --folio-body-line: 1.6;
+  --folio-mono-size: 12px;
+  --folio-mono-tracking: 0.08em;
+  --folio-weight-regular: 400;
+  --folio-weight-mono: 500;
+
+  /* Spacing — 8px rhythm */
+  --folio-unit: 8px;
+  --folio-measure: 640px;
+  --folio-margin: 64px;
+  --folio-section-gap: 64px;
+  --folio-section-gap-home: 96px;
+
+  /* Radii */
+  --folio-radius: 4px;
+  --folio-radius-md: 10px;
+  --folio-radius-full: 9999px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --folio-display-size: 48px;
+    --folio-headline-size: 32px;
+    --folio-margin: 20px;
+    --folio-section-gap-home: 56px;
+  }
+}
