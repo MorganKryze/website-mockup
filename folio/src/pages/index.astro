@@ -1,7 +1,8 @@
 ---
-// Home room. Full anchor content (viewport island placeholder, projects line)
-// is fleshed out in Story 1.5; this wires the magazine layout + chrome.
+// Home room — the single-screen anchor. The viewport frame below is static
+// here; its looping build animation becomes the Svelte island in Story 3.3.
 import MagazineLayout from '../layouts/MagazineLayout.astro';
+import PillCTA from '../components/PillCTA.astro';
 ---
 
 <MagazineLayout
@@ -13,5 +14,92 @@ import MagazineLayout from '../layouts/MagazineLayout.astro';
   anchor
   kickerOut={{ label: 'NEXT — WORK →', href: '/work' }}
 >
-  <!-- Home body (viewport island + projects line) arrives in Story 1.5 -->
+  <div class="home-body">
+    <div class="viewport" aria-hidden="true">
+      <div class="viewport-bar">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="viewport-screen">
+        <span class="sk sk-1"></span>
+        <span class="sk sk-2"></span>
+        <span class="sk sk-3"></span>
+        <span class="sk sk-4"></span>
+      </div>
+    </div>
+
+    <PillCTA href="/begin" label="Begin a project →" />
+
+    <p class="folio-mono projects">
+      THREE RECENT PROJECTS · APERTURE · NORTHWARD · CADENCE MUSIC ·
+      <a href="/work">SEE WORK →</a>
+    </p>
+  </div>
 </MagazineLayout>
+
+<style>
+  .home-body {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  /* Fake-browser viewport — the one elevated object on the site. */
+  .viewport {
+    width: min(560px, 100%);
+    border-radius: var(--folio-radius-md);
+    box-shadow: 0 20px 60px rgba(31, 42, 55, 0.12);
+    overflow: hidden;
+    background: #fff;
+  }
+  .viewport-bar {
+    display: flex;
+    gap: 7px;
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--folio-room-home) 60%, #fff);
+    border-bottom: 1px solid color-mix(in srgb, var(--folio-room-home) 80%, #fff);
+  }
+  .viewport-bar span {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--folio-radius-full);
+    background: color-mix(in srgb, var(--folio-accent) 35%, #fff);
+  }
+  .viewport-screen {
+    height: 220px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+  }
+  .sk {
+    border-radius: var(--folio-radius);
+    background: color-mix(in srgb, var(--folio-room-home) 75%, #fff);
+  }
+  .sk-1 {
+    height: 22px;
+    width: 55%;
+    background: var(--folio-room-home);
+  }
+  .sk-2 {
+    height: 10px;
+    width: 80%;
+  }
+  .sk-3 {
+    height: 10px;
+    width: 68%;
+  }
+  .sk-4 {
+    height: 80px;
+    width: 100%;
+    background: color-mix(in srgb, var(--folio-room-home) 90%, var(--folio-accent));
+  }
+  .projects {
+    color: var(--folio-accent);
+  }
+  .projects a {
+    color: var(--folio-text);
+    text-decoration: none;
+  }
+</style>
