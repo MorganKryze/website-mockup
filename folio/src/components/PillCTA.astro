@@ -1,0 +1,30 @@
+---
+// Soft pill link. Instant hover fill (ink fill / room-color text). Used for
+// "Begin a project →" (header) and the Begin form "Send →".
+interface Props {
+  href: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+---
+
+<a class="pill" href={href}>{label}</a>
+
+<style>
+  .pill {
+    font-family: var(--folio-font-sans);
+    font-size: 14px;
+    line-height: 1;
+    border: 1px solid var(--folio-text);
+    border-radius: var(--folio-radius-full);
+    padding: 9px 18px;
+    text-decoration: none;
+    color: var(--folio-text);
+    display: inline-block;
+  }
+  .pill:hover,
+  .pill:focus-visible {
+    background: var(--folio-text);
+    color: var(--room-bg);
+  }
+</style>

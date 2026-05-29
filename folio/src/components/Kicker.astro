@@ -1,0 +1,12 @@
+---
+// Mono caption above the headline. Authored copy stays sentence/title case;
+// the uppercase comes from the .folio-mono primitive (CSS text-transform).
+---
+
+<p class="folio-mono kicker"><slot /></p>
+
+<style>
+  .kicker {
+    color: var(--folio-text);
+  }
+</style>

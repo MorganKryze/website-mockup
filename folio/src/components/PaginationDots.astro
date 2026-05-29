@@ -1,0 +1,49 @@
+---
+// Five room dots. The active dot is filled with the current room's color
+// (reads as "merged with the room"); the others are hollow outlines.
+// Hover-preview tooltip behavior is added as a Svelte island in Story 3.1.
+const rooms = [
+  { key: 'home', name: 'Home', href: '/' },
+  { key: 'work', name: 'Work', href: '/work' },
+  { key: 'studio', name: 'Studio', href: '/studio' },
+  { key: 'journal', name: 'Journal', href: '/journal' },
+  { key: 'begin', name: 'Begin', href: '/begin' },
+];
+interface Props {
+  active: string;
+}
+const { active } = Astro.props;
+---
+
+<nav class="dots" aria-label="Pages" style={`--active-room: var(--folio-room-${active})`}>
+  {
+    rooms.map((r) => (
+      <a
+        href={r.href}
+        class:list={['dot', { active: r.key === active }]}
+        title={r.name}
+        aria-label={r.name}
+        aria-current={r.key === active ? 'page' : undefined}
+      />
+    ))
+  }
+</nav>
+
+<style>
+  .dots {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--folio-radius-full);
+    border: 1px solid var(--folio-accent);
+    background: transparent;
+    display: block;
+  }
+  .dot.active {
+    background: var(--active-room);
+  }
+</style>

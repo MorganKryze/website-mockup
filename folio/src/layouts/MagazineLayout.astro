@@ -1,0 +1,88 @@
+---
+// The one layout every page composes through. Owns the head (via BaseHead),
+// the brand chrome (BrandHeader), and the five-part magazine anatomy:
+// kicker → headline → deck → body(slot) → kicker-out.
+import BaseHead from '../components/BaseHead.astro';
+import BrandHeader from '../components/BrandHeader.astro';
+import Kicker from '../components/Kicker.astro';
+import KickerOut from '../components/KickerOut.astro';
+
+interface Props {
+  room: 'home' | 'work' | 'studio' | 'journal' | 'begin';
+  title: string;
+  kicker?: string;
+  headline?: string;
+  deck?: string;
+  /** Home runs the larger display type scale and centers the anchor. */
+  anchor?: boolean;
+  kickerOut?: { label: string; href: string };
+}
+const { room, title, kicker, headline, deck, anchor = false, kickerOut } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} />
+  </head>
+  <body style={`--room-bg: var(--folio-room-${room}); background: var(--room-bg);`} data-room={room}>
+    <BrandHeader active={room} />
+    <main class:list={['room', { anchor }]}>
+      {kicker && <Kicker>{kicker}</Kicker>}
+      {headline && <h1 class:list={['headline', { display: anchor }]}>{headline}</h1>}
+      {deck && <p class="deck">{deck}</p>}
+      <div class="room-body"><slot /></div>
+      {
+        kickerOut && (
+          <footer class="room-footer">
+            <KickerOut href={kickerOut.href} label={kickerOut.label} />
+          </footer>
+        )
+      }
+    </main>
+  </body>
+</html>
+
+<style>
+  .room {
+    padding: var(--folio-unit) var(--folio-margin) var(--folio-section-gap);
+  }
+  .headline {
+    font-family: var(--folio-font-sans);
+    font-weight: var(--folio-weight-regular);
+    font-size: var(--folio-headline-size);
+    line-height: var(--folio-headline-line);
+    margin-top: 20px;
+  }
+  .headline.display {
+    font-size: var(--folio-display-size);
+    line-height: var(--folio-display-line);
+    letter-spacing: var(--folio-display-tracking);
+  }
+  .deck {
+    font-size: var(--folio-deck-size);
+    line-height: var(--folio-deck-line);
+    color: var(--folio-accent);
+    margin-top: 14px;
+    max-width: var(--folio-measure);
+  }
+  .room-body {
+    margin-top: var(--folio-section-gap);
+  }
+  .room-footer {
+    margin-top: var(--folio-section-gap);
+  }
+  /* Home anchor: centered single-screen treatment */
+  .room.anchor {
+    min-height: calc(100vh - 96px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .room.anchor .deck {
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>

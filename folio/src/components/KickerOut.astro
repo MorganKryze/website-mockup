@@ -1,0 +1,18 @@
+---
+// Mono caption above the footer, linking to the next room in the Sequence.
+interface Props {
+  href: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+---
+
+<a class="folio-mono kicker-out" href={href}>{label}</a>
+
+<style>
+  .kicker-out {
+    color: var(--folio-text);
+    text-decoration: none;
+    display: inline-block;
+  }
+</style>
