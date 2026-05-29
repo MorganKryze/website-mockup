@@ -1,0 +1,118 @@
+---
+import MagazineLayout from '../layouts/MagazineLayout.astro';
+
+const phases = [
+  { n: '01', name: 'Discovery', note: 'We find the one thing the site is for.' },
+  { n: '02', name: 'Architecture', note: 'We decide what stays and what goes.' },
+  { n: '03', name: 'Build', note: 'We ship it static, fast, and finished.' },
+  { n: '04', name: 'Care', note: 'We keep it small as it ages.' },
+];
+
+// The "won't do" list is fully present in static HTML; its line-by-line reveal
+// is added as a Svelte island in Story 3.2 (data-reveal is the hook).
+const wontDo = [
+  "We won't add a page you'll never update.",
+  "We won't write copy nobody will read.",
+  "We won't build a carousel.",
+  "We won't install five analytics tools.",
+  "We won't make it move just because it can.",
+  "We won't ship something we'd be embarrassed to link to.",
+];
+---
+
+<MagazineLayout
+  room="studio"
+  title="Studio — Folio"
+  kicker="THE STUDIO"
+  headline="A two-person studio that says no a lot."
+  deck="Here's what we believe, how we work, and what we won't do."
+  kickerOut={{ label: 'NEXT — JOURNAL →', href: '/journal' }}
+>
+  <section class="block folio-measure">
+    <p class="folio-mono label">WHAT WE BELIEVE</p>
+    <p>
+      Most websites are too big. They were built to impress a stakeholder, not to serve a
+      reader, and they grew a page every time someone had an opinion.
+    </p>
+    <p>
+      We think a website is finished when there's nothing left to remove. Every page has to
+      earn its place; if it can't, it goes.
+    </p>
+    <p>
+      We are two people. We take one project at a time and say no to most of them. It's the
+      only way we know to do work we're not embarrassed by.
+    </p>
+  </section>
+
+  <section class="block">
+    <p class="folio-mono label">OUR FOUR PHASES</p>
+    <ol class="phases">
+      {
+        phases.map((p) => (
+          <li class="phase">
+            <span class="folio-mono phase-n">{p.n}</span>
+            <span class="phase-name">{p.name}</span>
+            <span class="phase-note">{p.note}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="block">
+    <p class="folio-mono label">WHAT WE WON'T DO</p>
+    <ul class="wont-do" data-reveal>
+      {wontDo.map((line) => <li>{line}</li>)}
+    </ul>
+  </section>
+</MagazineLayout>
+
+<style>
+  .block {
+    margin-bottom: var(--folio-section-gap);
+  }
+  .label {
+    color: var(--folio-accent);
+    margin-bottom: 16px;
+  }
+  .block p + p {
+    margin-top: 14px;
+  }
+  .phases {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .phase {
+    display: grid;
+    grid-template-columns: 48px 160px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    max-width: 720px;
+  }
+  .phase-n {
+    color: var(--folio-accent);
+  }
+  .phase-note {
+    color: var(--folio-accent);
+  }
+  .wont-do {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: var(--folio-deck-size);
+    max-width: var(--folio-measure);
+  }
+  @media (max-width: 768px) {
+    .phase {
+      grid-template-columns: 40px 1fr;
+    }
+    .phase-note {
+      grid-column: 2;
+    }
+  }
+</style>
