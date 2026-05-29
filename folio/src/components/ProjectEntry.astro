@@ -1,0 +1,71 @@
+---
+// One Work project row: color-block hero (palette-derived, no stock/AI photo),
+// client, 3-sentence summary, mono before/after page count, Read-the-case link.
+interface Props {
+  client: string;
+  summary: string;
+  pagesBefore: number;
+  pagesAfter: number;
+  href: string;
+  /** A room token key used as the color-block hero fill. */
+  heroColor: 'home' | 'work' | 'studio' | 'journal' | 'begin';
+}
+const { client, summary, pagesBefore, pagesAfter, href, heroColor } = Astro.props;
+---
+
+<article class="entry">
+  <div class="hero" style={`--hero: var(--folio-room-${heroColor})`} aria-hidden="true"></div>
+  <div class="entry-body">
+    <h2 class="client">{client}</h2>
+    <p class="summary">{summary}</p>
+    <p class="folio-mono count">
+      BEFORE {pagesBefore} PAGES → <strong>AFTER {pagesAfter} PAGES</strong>
+    </p>
+    <a class="read" href={href}>Read the case →</a>
+  </div>
+</article>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .hero {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--folio-radius-md);
+    background: var(--hero);
+  }
+  .client {
+    font-family: var(--folio-font-sans);
+    font-weight: var(--folio-weight-regular);
+    font-size: 26px;
+  }
+  .summary {
+    margin-top: 12px;
+    max-width: var(--folio-measure);
+  }
+  .count {
+    margin-top: 16px;
+    color: var(--folio-accent);
+  }
+  .count strong {
+    color: var(--folio-text);
+    font-weight: var(--folio-weight-mono);
+  }
+  .read {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--folio-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--folio-text);
+    padding-bottom: 2px;
+  }
+  @media (max-width: 768px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+</style>
