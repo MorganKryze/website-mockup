@@ -1,11 +1,14 @@
 ---
-// Sole owner of <head> essentials. SEO (canonical/OG/sitemap) is layered on
-// in Story 1.9; this version covers charset, viewport, fonts, favicon, title.
+// Sole owner of <head>: charset, viewport, fonts, favicon, title, description,
+// canonical, and Open Graph. Canonical/OG URLs derive from Astro.site (set from
+// PUBLIC_SITE_URL) — never hardcoded. Every route passes title + description.
 import '../styles/base.css';
 interface Props {
   title: string;
+  description: string;
 }
-const { title } = Astro.props;
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <meta charset="utf-8" />
@@ -14,4 +17,13 @@ const { title } = Astro.props;
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/GeneralSans-Regular.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="/fonts/JetBrainsMono-Medium.woff2" crossorigin />
+
 <title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary_large_image" />

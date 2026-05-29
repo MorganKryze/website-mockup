@@ -10,6 +10,7 @@ import KickerOut from '../components/KickerOut.astro';
 interface Props {
   room: 'home' | 'work' | 'studio' | 'journal' | 'begin';
   title: string;
+  description: string;
   kicker?: string;
   headline?: string;
   deck?: string;
@@ -17,13 +18,13 @@ interface Props {
   anchor?: boolean;
   kickerOut?: { label: string; href: string };
 }
-const { room, title, kicker, headline, deck, anchor = false, kickerOut } = Astro.props;
+const { room, title, description, kicker, headline, deck, anchor = false, kickerOut } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} />
+    <BaseHead title={title} description={description} />
   </head>
   <body style={`--room-bg: var(--folio-room-${room}); background: var(--room-bg);`} data-room={room}>
     <BrandHeader active={room} />
