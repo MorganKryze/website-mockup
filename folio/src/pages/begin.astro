@@ -1,0 +1,73 @@
+---
+import MagazineLayout from '../layouts/MagazineLayout.astro';
+
+// Form markup only. The mailto: send behavior is wired in Story 2.4.
+---
+
+<MagazineLayout
+  room="begin"
+  title="Begin — Folio"
+  kicker="BEGIN"
+  headline="Tell us about the website you almost rebuilt."
+  deck="Two fields. We reply within two days."
+  kickerOut={{ label: '← BACK TO HOME', href: '/' }}
+>
+  <form class="begin-form" data-begin>
+    <label class="field">
+      <span class="folio-mono field-label">YOUR CURRENT URL</span>
+      <input type="url" name="url" placeholder="https://" autocomplete="url" />
+    </label>
+    <label class="field">
+      <span class="folio-mono field-label">YOUR EMAIL</span>
+      <input type="email" name="email" placeholder="you@studio.com" autocomplete="email" />
+    </label>
+    <button type="submit" class="pill">Send →</button>
+  </form>
+</MagazineLayout>
+
+<style>
+  .begin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: var(--folio-measure);
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .field-label {
+    color: var(--folio-accent);
+  }
+  .field input {
+    font-family: var(--folio-font-sans);
+    font-size: var(--folio-deck-size);
+    color: var(--folio-text);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--folio-accent);
+    padding: 8px 0;
+  }
+  .field input:focus {
+    outline: none;
+    border-bottom-color: var(--folio-text);
+  }
+  .pill {
+    align-self: flex-start;
+    font-family: var(--folio-font-sans);
+    font-size: 14px;
+    line-height: 1;
+    border: 1px solid var(--folio-text);
+    border-radius: var(--folio-radius-full);
+    padding: 11px 22px;
+    background: transparent;
+    color: var(--folio-text);
+    cursor: pointer;
+  }
+  .pill:hover,
+  .pill:focus-visible {
+    background: var(--folio-text);
+    color: var(--room-bg);
+  }
+</style>
