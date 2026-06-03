@@ -1,43 +1,64 @@
-# Astro Starter Kit: Minimal
+# Folio
+
+A five-room editorial site for a small (fictional) design studio. Built static-first
+with Astro and a tiny set of Svelte islands, deployed to Cloudflare Workers static assets.
+
+The site is its own argument: fewer pages, less JavaScript, less infrastructure.
+
+## Stack
+
+- **Astro 6** — renders every page to static HTML; `output: 'static'`, no adapter.
+- **Svelte 5** — three hydrated islands, nothing more: the Home viewport animation,
+  the Studio "won't do" reveal, and the nav-dot hover preview.
+- **Native View Transitions** — the route colour-wash (not an island).
+- **Cloudflare Workers static assets** — serves `dist/` from the edge.
+
+No CSS framework, no test framework, no UI kit. All visual values come from the
+`--folio-*` tokens in `src/styles/tokens.css`. Two self-hosted fonts (General Sans,
+JetBrains Mono); five pastel room colours, ink, one gray.
+
+## Develop
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev        # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Build
 
-## 🚀 Project Structure
+```sh
+npm run build      # → ./dist  (set PUBLIC_SITE_URL to bind the domain)
+npm run preview    # serve the build locally
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+`PUBLIC_SITE_URL` is the single source for canonical URLs, Open Graph tags, and the
+sitemap. It defaults to `http://localhost:4321` for local work; set it at build/deploy
+time to bind a real domain. Nothing hardcodes a production URL.
+
+```sh
+PUBLIC_SITE_URL="https://your-domain" npm run build
+```
+
+## Deploy
+
+```sh
+npx wrangler deploy   # uploads ./dist as Workers static assets
+```
+
+See **[DEPLOYMENT.md](./DEPLOYMENT.md)** for the full walkthrough (domain binding,
+analytics token, CI) and **[MAINTENANCE.md](./MAINTENANCE.md)** for adding articles,
+projects, fonts, and the SEO-check cadence.
+
+## Structure
 
 ```text
-/
-├── public/
+folio/
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── pages/          # 5 rooms + work/[slug] + journal/[slug]  (12 routes)
+│   ├── layouts/        # MagazineLayout — chrome + magazine anatomy + ClientRouter
+│   ├── components/     # BaseHead, BrandHeader, ProjectEntry, … + islands/
+│   ├── content/        # journal/ + case-studies/ (typed collections)
+│   ├── styles/         # tokens.css (the design system) + base.css
+│   └── pages/robots.txt.ts
+└── public/             # fonts/, _headers, favicon
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
