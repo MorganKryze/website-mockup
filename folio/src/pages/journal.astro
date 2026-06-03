@@ -1,17 +1,11 @@
 ---
+import { getCollection } from 'astro:content';
 import MagazineLayout from '../layouts/MagazineLayout.astro';
 
-// Articles are authored as a content collection in Story 2.2; this static list
-// links to their routes (placeholder-safe until then).
-const articles = [
-  { title: 'The case for fewer pages.', slug: 'the-case-for-fewer-pages' },
-  {
-    title: 'What we cut from a 21-page site, and why nobody missed it.',
-    slug: 'what-we-cut-from-a-21-page-site',
-  },
-  { title: 'On finishing: how we decide a site is done.', slug: 'on-finishing' },
-  { title: 'Static-first, by default.', slug: 'static-first-by-default' },
-];
+// Newest first.
+const articles = (await getCollection('journal')).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
 ---
 
 <MagazineLayout
@@ -27,7 +21,7 @@ const articles = [
     {
       articles.map((a) => (
         <li class="article">
-          <a href={`/journal/${a.slug}`}>{a.title}</a>
+          <a href={`/journal/${a.id}`}>{a.data.title}</a>
         </li>
       ))
     }

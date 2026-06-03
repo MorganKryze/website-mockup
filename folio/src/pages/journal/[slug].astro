@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('journal');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const date = article.data.pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<MagazineLayout
+  room="journal"
+  title={`${article.data.title} — Folio`}
+  description={article.data.description}
+  kicker={`JOURNAL — ${date.toUpperCase()}`}
+  headline={article.data.title}
+  kickerOut={{ label: '← BACK TO JOURNAL', href: '/journal' }}
+>
+  <article class="prose folio-measure">
+    <Content />
+  </article>
+</MagazineLayout>
+
+<style>
+  .prose {
+    font-size: var(--folio-body-size);
+    line-height: var(--folio-body-line);
+  }
+  .prose :global(p) {
+    margin-top: 1.2em;
+  }
+  .prose :global(h2) {
+    font-family: var(--folio-font-sans);
+    font-weight: var(--folio-weight-regular);
+    font-size: 26px;
+    line-height: 1.2;
+    margin-top: 1.8em;
+  }
+  .prose :global(a) {
+    color: var(--folio-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>
