@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import MagazineLayout from '../../layouts/MagazineLayout.astro';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('caseStudies');
+  return cases.map((study) => ({
+    params: { slug: study.id },
+    props: { study },
+  }));
+}
+
+const { study } = Astro.props;
+const { Content } = await render(study);
+---
+
+<MagazineLayout
+  room="work"
+  title={`${study.data.client} — Folio`}
+  description={study.data.description}
+  kicker={`CASE — ${study.data.client.toUpperCase()}`}
+  headline={study.data.title}
+  kickerOut={{ label: '← BACK TO WORK', href: '/work' }}
+>
+  <p class="folio-mono count">
+    BEFORE {study.data.pagesBefore} PAGES → <strong>AFTER {study.data.pagesAfter} PAGES</strong>
+  </p>
+  <article class="prose folio-measure">
+    <Content />
+  </article>
+</MagazineLayout>
+
+<style>
+  .count {
+    color: var(--folio-accent);
+    margin-bottom: var(--folio-section-gap);
+  }
+  .count strong {
+    color: var(--folio-text);
+    font-weight: var(--folio-weight-mono);
+  }
+  .prose {
+    font-size: var(--folio-body-size);
+    line-height: var(--folio-body-line);
+  }
+  .prose :global(p) {
+    margin-top: 1.2em;
+  }
+</style>

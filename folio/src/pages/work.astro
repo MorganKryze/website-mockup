@@ -1,38 +1,20 @@
 ---
+import { getCollection } from 'astro:content';
 import MagazineLayout from '../layouts/MagazineLayout.astro';
 import ProjectEntry from '../components/ProjectEntry.astro';
 
-// Case-study routes (/work/<slug>) are authored in Story 2.3; these links are
-// placeholder-safe until then.
-const projects = [
-  {
-    client: 'Aperture',
-    summary:
-      "A photographer's site that had grown to hold every shoot since 2014. We kept the three series that mattered and let the rest go. The home page now loads one image and one sentence.",
-    pagesBefore: 14,
-    pagesAfter: 4,
-    href: '/work/aperture',
-    heroColor: 'home' as const,
-  },
-  {
-    client: 'Northward',
-    summary:
-      'An outfitter convinced they needed a blog, a lookbook, and a press room. They needed a product list and a way to be reached. We shipped both and nothing else.',
-    pagesBefore: 21,
-    pagesAfter: 5,
-    href: '/work/northward',
-    heroColor: 'studio' as const,
-  },
-  {
-    client: 'Cadence Music',
-    summary:
-      "A teacher's studio site buried its one important thing — the booking link — under five tabs of philosophy. We moved it to the first line and cut the philosophy to a paragraph.",
-    pagesBefore: 9,
-    pagesAfter: 2,
-    href: '/work/cadence-music',
-    heroColor: 'begin' as const,
-  },
-];
+// Project entries are driven by the caseStudies collection (single source).
+const order = ['aperture', 'northward', 'cadence-music'];
+const projects = (await getCollection('caseStudies'))
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
+  .map((c) => ({
+    client: c.data.client,
+    summary: c.data.summary,
+    pagesBefore: c.data.pagesBefore,
+    pagesAfter: c.data.pagesAfter,
+    href: `/work/${c.id}`,
+    heroColor: c.data.heroColor,
+  }));
 ---
 
 <MagazineLayout
