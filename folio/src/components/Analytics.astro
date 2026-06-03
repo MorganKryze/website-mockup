@@ -1,0 +1,23 @@
+---
+// Cloudflare Web Analytics — cookie-less, no consent banner needed. The beacon
+// renders only when PUBLIC_CF_BEACON_TOKEN is set (from the Cloudflare dashboard:
+// Web Analytics → add site → token), so the site is a clean no-op without it.
+// `defer` keeps it off the critical path; CSP (Story 3.5) pre-allows the domains.
+//
+// SRI (integrity=) is intentionally omitted: beacon.min.js is a Cloudflare-
+// maintained, mutable endpoint (CF's official snippet has no integrity hash);
+// pinning a hash would break analytics on their next update. The CSP
+// script-src allowlist (static.cloudflareinsights.com only) is the mitigation.
+const token = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+---
+
+{
+  token && (
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={`{"token": "${token}"}`}
+    />
+  )
+}

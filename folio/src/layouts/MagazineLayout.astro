@@ -4,6 +4,7 @@
 // kicker → headline → deck → body(slot) → kicker-out.
 import { ClientRouter } from 'astro:transitions';
 import BaseHead from '../components/BaseHead.astro';
+import Analytics from '../components/Analytics.astro';
 import BrandHeader from '../components/BrandHeader.astro';
 import Kicker from '../components/Kicker.astro';
 import KickerOut from '../components/KickerOut.astro';
@@ -43,6 +44,7 @@ const { room, title, description, kicker, headline, deck, anchor = false, kicker
         )
       }
     </main>
+    <Analytics />
   </body>
 </html>
 
