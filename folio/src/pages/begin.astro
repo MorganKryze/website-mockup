@@ -1,7 +1,10 @@
 ---
 import MagazineLayout from '../layouts/MagazineLayout.astro';
 
-// Form markup only. The mailto: send behavior is wired in Story 2.4.
+// mailto: only — no backend (PRD/architecture, locked). With JS, the submit is
+// intercepted to compose a readable subject/body; with JS off, the form's
+// mailto action degrades gracefully. Studio inbox is fictional.
+const STUDIO_EMAIL = 'hello@folio.studio';
 ---
 
 <MagazineLayout
@@ -13,7 +16,13 @@ import MagazineLayout from '../layouts/MagazineLayout.astro';
   deck="Two fields. We reply within two days."
   kickerOut={{ label: '← BACK TO HOME', href: '/' }}
 >
-  <form class="begin-form" data-begin>
+  <form
+    class="begin-form"
+    data-begin
+    action={`mailto:${STUDIO_EMAIL}`}
+    method="post"
+    enctype="text/plain"
+  >
     <label class="field">
       <span class="folio-mono field-label">YOUR CURRENT URL</span>
       <input type="url" name="url" placeholder="https://" autocomplete="url" />
@@ -25,6 +34,22 @@ import MagazineLayout from '../layouts/MagazineLayout.astro';
     <button type="submit" class="pill">Send →</button>
   </form>
 </MagazineLayout>
+
+<script define:vars={{ STUDIO_EMAIL }}>
+  // Progressive enhancement: compose a readable mailto from the two fields.
+  const form = document.querySelector('form[data-begin]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const url = (data.get('url') || '').toString().trim();
+    const email = (data.get('email') || '').toString().trim();
+    const subject = encodeURIComponent('A website I almost rebuilt');
+    const body = encodeURIComponent(
+      `URL: ${url}\nEmail: ${email}\n\nWhat I'd change or finish:\n`
+    );
+    window.location.href = `mailto:${STUDIO_EMAIL}?subject=${subject}&body=${body}`;
+  });
+</script>
 
 <style>
   .begin-form {
