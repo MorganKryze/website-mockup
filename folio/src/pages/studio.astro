@@ -1,5 +1,6 @@
 ---
 import MagazineLayout from '../layouts/MagazineLayout.astro';
+import StudioReveal from '../components/islands/StudioReveal.svelte';
 
 const phases = [
   { n: '01', name: 'Discovery', note: 'We find the one thing the site is for.' },
@@ -62,9 +63,7 @@ const wontDo = [
 
   <section class="block">
     <p class="folio-mono label">WHAT WE WON'T DO</p>
-    <ul class="wont-do" data-reveal>
-      {wontDo.map((line) => <li>{line}</li>)}
-    </ul>
+    <StudioReveal items={wontDo} client:visible />
   </section>
 </MagazineLayout>
 
@@ -98,15 +97,6 @@ const wontDo = [
   }
   .phase-note {
     color: var(--folio-accent);
-  }
-  .wont-do {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    font-size: var(--folio-deck-size);
-    max-width: var(--folio-measure);
   }
   @media (max-width: 768px) {
     .phase {
