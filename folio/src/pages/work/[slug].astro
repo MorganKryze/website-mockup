@@ -20,7 +20,7 @@ const { Content } = await render(study);
   description={study.data.description}
   kicker={`CASE — ${study.data.client.toUpperCase()}`}
   headline={study.data.title}
-  kickerOut={{ label: '← BACK TO WORK', href: '/work' }}
+  kickerOut={{ label: '← BACK TO WORK', href: '/work/' }}
 >
   <p class="folio-mono count">
     BEFORE {study.data.pagesBefore} PAGES → <strong>AFTER {study.data.pagesAfter} PAGES</strong>

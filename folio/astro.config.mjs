@@ -16,5 +16,8 @@ const site = process.env.PUBLIC_SITE_URL || 'http://localhost:4321';
 export default defineConfig({
   site,
   output: 'static',
+  // Directory format + always-trailing-slash so internal links, canonical URLs,
+  // sitemap, and what Cloudflare serves at 200 all agree (no redirect hops).
+  trailingSlash: 'always',
   integrations: [svelte(), sitemap()],
 });

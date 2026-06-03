@@ -12,7 +12,7 @@ const projects = (await getCollection('caseStudies'))
     summary: c.data.summary,
     pagesBefore: c.data.pagesBefore,
     pagesAfter: c.data.pagesAfter,
-    href: `/work/${c.id}`,
+    href: `/work/${c.id}/`,
     heroColor: c.data.heroColor,
   }));
 ---
@@ -24,7 +24,7 @@ const projects = (await getCollection('caseStudies'))
   kicker="WORK — 2026"
   headline="Three projects. Eleven pages, total."
   deck="Each one, with what we cut and why."
-  kickerOut={{ label: 'NEXT — STUDIO →', href: '/studio' }}
+  kickerOut={{ label: 'NEXT — STUDIO →', href: '/studio/' }}
 >
   <div class="projects">
     {projects.map((p) => <ProjectEntry {...p} />)}

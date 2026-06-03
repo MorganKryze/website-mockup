@@ -15,13 +15,13 @@ const articles = (await getCollection('journal')).sort(
   kicker="JOURNAL"
   headline="Notes from a small studio."
   deck="Essays on editing, restraint, and shipping."
-  kickerOut={{ label: 'NEXT — BEGIN →', href: '/begin' }}
+  kickerOut={{ label: 'NEXT — BEGIN →', href: '/begin/' }}
 >
   <ul class="articles">
     {
       articles.map((a) => (
         <li class="article">
-          <a href={`/journal/${a.id}`}>{a.data.title}</a>
+          <a href={`/journal/${a.id}/`}>{a.data.title}</a>
         </li>
       ))
     }
