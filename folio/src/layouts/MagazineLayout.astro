@@ -2,6 +2,7 @@
 // The one layout every page composes through. Owns the head (via BaseHead),
 // the brand chrome (BrandHeader), and the five-part magazine anatomy:
 // kicker → headline → deck → body(slot) → kicker-out.
+import { ClientRouter } from 'astro:transitions';
 import BaseHead from '../components/BaseHead.astro';
 import BrandHeader from '../components/BrandHeader.astro';
 import Kicker from '../components/Kicker.astro';
@@ -25,6 +26,7 @@ const { room, title, description, kicker, headline, deck, anchor = false, kicker
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} />
+    <ClientRouter />
   </head>
   <body style={`--room-bg: var(--folio-room-${room}); background: var(--room-bg);`} data-room={room}>
     <BrandHeader active={room} />

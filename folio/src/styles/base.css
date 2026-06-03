@@ -1,6 +1,27 @@
 @import "./fonts.css";
 @import "./tokens.css";
 
+/* Route color-wash (native View Transitions). The new room — which carries the
+   next room's full-bleed background — wipes in left→right, ~260ms, so moving
+   forward through the Sequence reads as a directional colour wash. Reduced
+   motion and unsupported browsers fall back to a plain navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: folio-wash 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes folio-wash {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 /* Reset */
 *,
 *::before,
