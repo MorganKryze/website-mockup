@@ -1,0 +1,42 @@
+name: Lighthouse CI
+
+# Quality gate for Folio. Builds the static site and asserts the success-gate
+# thresholds (PRD §7/§10) against every route. Runs on PRs and pushes to main.
+#
+# Note: the Astro app lives in folio/ (subdirectory of this repo), so all build
+# steps run there. Lighthouse runs in GitHub's runner, which has Chrome — this
+# is the durable enforcement of the scores that can't be captured locally.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: folio
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: folio/package-lock.json
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          # Bound domain drives canonical/OG/sitemap; safe to hardcode the
+          # public test URL here (not a secret).
+          PUBLIC_SITE_URL: https://blue-sun-c7ec.coding-opt745.workers.dev
+
+      - name: Lighthouse CI (assert gate)
+        run: npx --yes @lhci/cli@0.15.x autorun
+        # Reads folio/lighthouserc.json: serves ./dist, audits every route,
+        # fails the run if Perf < 0.90 or A11y/Best-Practices/SEO < 0.95.
