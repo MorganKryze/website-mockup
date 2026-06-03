@@ -1,5 +1,5 @@
 ---
-import PaginationDots from './PaginationDots.astro';
+import NavDotHover from './islands/NavDotHover.svelte';
 import PillCTA from './PillCTA.astro';
 interface Props {
   active: string;
@@ -9,7 +9,7 @@ const { active } = Astro.props;
 
 <header class="brand-header">
   <a class="wordmark" href="/">Folio.</a>
-  <PaginationDots active={active} />
+  <NavDotHover active={active} client:idle />
   <PillCTA href="/begin/" label="Begin a project →" />
 </header>
 
